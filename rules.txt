@@ -1,0 +1,5 @@
+student classroom
+teacher classroom exam
+staff classroom datacenter
+guard all
+lab_attendant lab

@@ -1,0 +1,6 @@
+D101|classroom
+D102|classroom
+D201|exam
+D301|datacenter
+L01|lab
+G01|admin

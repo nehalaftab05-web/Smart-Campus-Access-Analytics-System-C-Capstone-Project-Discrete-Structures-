@@ -1,0 +1,4 @@
+1|123|23|DENIED|user-not-found
+2|1|2|DENIED|user-not-found
+1|1|1|DENIED|user-not-found
+1|U001|D101|GRANTED|rule-match

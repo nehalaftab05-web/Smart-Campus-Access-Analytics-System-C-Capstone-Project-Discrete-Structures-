@@ -1,0 +1,5 @@
+U001|Ali Hamza|student
+U002|Ayesha Khan|teacher
+U003|Bilal|staff
+U004|Guard1|guard
+U005|LabAtt|lab_attendant
