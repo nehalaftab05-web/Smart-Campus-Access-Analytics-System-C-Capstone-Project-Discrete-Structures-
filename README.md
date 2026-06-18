@@ -1,24 +1,268 @@
 # Smart-Campus-Access-Analytics-System-C-Capstone-Project-Discrete-Structures-
-Smart Campus Access & Analytics SystemA comprehensive backend simulation of a modern university facility access management system. Developed in C++, this system integrates foundational Discrete Mathematics concepts—such as predicate logic, set relations, and complex graph theory—with robust file handling to authenticate users, evaluate security policies, and identify behavioral anomalies in real-time.👥 ContributorsNehal Aftab (24F-0518)Minahil Younis (24F-0522)Submitted To: Ms. Sumaira Mustafa📌 Project OverviewThe Smart Campus Access & Analytics System dynamically manages relationships between university entities (Users, Doors, and Corridors) to regulate permissions, monitor log history, and detect security threats. Every hardware traversal request is checked against a discrete logic policy engine, evaluated for physical anomalies (such as impossible movement or temporal discrepancies), and audited for structural analytics.Key CapabilitiesRole-Based Access Control (RBAC): Restricts physical areas based on rule sets mapping specific user groups to facility types.Graph-Theoretical Infrastructure Analytics: Determines shortest paths, optimizes network cable installations using Minimum Spanning Trees (MST), and designs efficient perimeter sweeps.Velocity & Spatial Anomaly Processing: Logs impossible physical transitions or hyper-speed travel patterns.Data Persistence Layer: Complete file-based flat storage (fstream) for offline operations.🗺️ System ArchitectureThe application features a modular structure divided into eight functional segments:┌────────────────────────────────────────────────────────────────────────┐
-│                          User Interface / CLI                          │
-└───────────────────┬────────────────────────────────┬───────────────────┘
-                    ▼                                ▼
-┌──────────────────────────────────────┐ ┌───────────────────────────────┐
-│        Policy Evaluation Engine      │ │     Campus Graph Module       │
-├──────────────────────────────────────┤ ├───────────────────────────────┤
-│  • Applies Logical Predicates        │ │  • Adjacency Matrix           │
-│  • Enforces Temporal Rules           │ │  • Pathfinding & Spanning     │
-└───────────────────┬──────────────────┘ └───────────────┬───────────────┘
-                    ▼                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                    Anomaly Detection & Analytics                       │
-├────────────────────────────────────────────────────────────────────────┤
-│  • Impossible Path Flags   • Velocity Thresholds   • Policy Audits     │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                        File Persistence Layer                          │
-│          (users.txt, doors.txt, rules.txt, map.txt, log.txt)           │
-└────────────────────────────────────────────────────────────────────────┘
-User Management: Handles identity states across explicit student, teacher, and staff classifications.Door Management: Controls facility status endpoints (Classrooms, Labs, Exam Halls, Data Centers).Access Rule Engine: Maps sets of permissions linking roles to doors.Policy Evaluation Engine: Compiles discrete variables (Role, Door Type, Time) to emit a GRANTED or DENIED status.Campus Graph Module: Models physical topography using doors as nodes and corridors as weighted directed/undirected edges.Anomaly Detection Module: Compares time-deltas against theoretical graph path weights to detect intruders.Access Log Module: Structured streaming of operations history.Analytics & Reporting: Quantifies overall failure rates, topological traits, and conflict states.🧬 Discrete Mathematics MappingThis engine serves as a concrete implementation of key topics in Discrete Structures (CS2005):1. Logic & ProofsAccess permissions are evaluated via conditional statements and logical operators.Student Constraint: $\forall u \in \text{Users}, \forall d \in \text{Doors} \, (\text{Role}(u) = \text{Student} \land \text{Type}(d) = \text{Lab} \land \text{Time} \in \implies \neg\text{AccessGranted}(u,d))$Data Center Restriction: $\forall u \in \text{Users}, \forall d \in \text{Doors} \, (\text{Type}(d) = \text{DataCenter} \implies (\text{Role}(u) = \text{Staff} \iff \text{AccessGranted}(u,d)))$2. Sets, Functions, and RelationsFunctions: $\text{Role}: \text{Users} \rightarrow \{\text{Student}, \text{Teacher}, \text{Staff}\}$ maps users to unique categories.Relations: Access rules represent a binary relation $R \subseteq \text{Roles} \times \text{DoorTypes}$. The campus layout is modeled as a set of ordered pairs representing physical adjacent connections.3. Graphs & TreesShortest Path Optimization: Employs a Dijkstra-based greedy design to calculate ideal travel times across corridors.Minimum Spanning Tree (MST): Employs Prim's Algorithm to connect all campus nodes with minimal edge weights, mimicking a cost-efficient fiber-optic infrastructure design.Eulerian Path Tracking: Analyzes degree configurations ($\text{deg}(v)$) to find routes that cross every corridor exactly once without overlapping—perfect for planning security guard rounds.Hamiltonian Path Generation: Uses a backtracking state space tree to find paths that visit every structural room node exactly once, ideal for automated maintenance checks.⚙️ Core Modules & AlgorithmsPolicy Matrix ReferenceRoleAllowed Facility AreasSpecial ConstraintsStudentClassroomsDenied access to Labs between 00:00 and 06:00TeacherClassrooms, Labs, Exam HallsUnrestricted temporal accessStaffClassrooms, Labs, Exam Halls, Data CentersMaster key clearanceAnomaly Flag CriteriaDisconnected Traversal: Triggered when log patterns indicate a user jumped between Door $A$ and Door $B$ when no structural edge exists between them in map.txt.Velocity Contraction (Too Fast Movement): Let $t_{\text{actual}}$ be the time difference between two successive logs, and $t_{\text{min}}$ be the shortest path weight from Dijkstra's algorithm. If $t_{\text{actual}} < t_{\text{min}}$, the event is flagged as a high-alert anomaly.💾 File System SchemeData persists across five separate flat text files. The file tracking patterns utilize standardized structural layouts:users.txt: [ID] | [Name] | [Role]doors.txt: [ID] | [Type]rules.txt: [Role] -> [AllowedType1, AllowedType2]map.txt: [SourceDoorID] | [DestinationDoorID] | [Weight]log.txt: [Timestamp] | [UserID] | [DoorID] | [Status] | [Reason]📊 Analytical Reports GeneratedThe analytics engine outputs clean summaries directly to console buffers or file dumps:Access Volume Audits: Compiles cumulative counts for total operations, structural rejections, and anomaly counts.Topological Topology Metrics: Displays node-by-node degrees, calculated network MST costs, and validation feedback regarding whether Euler or Hamiltonian constraints are satisfied.Policy Verification Matrix: Scans rules.txt to flags rule redundancy, conflicting overrides, and verification loops.📝 Formal Verification & ProofsA. Proof of Policy CorrectnessTheorem: An unauthorized user role cannot gain entry into a secured physical facility area.Proof: Let $A$ be an access request mapping user $u$ to door $d$. The execution block isolates the target rule mapping subset $S = \{t \in \text{DoorTypes} \mid (\text{Role}(u), t) \in \text{Rules}\}$. The conditional branch strictly evaluates to TRUE if and only if $\text{Type}(d) \in S$. Because this condition acts as a strict gatekeeper before any log execution or access grant, a role $r \notin S$ will consistently drop to the catch-all DENIED branch. Thus, the system safeguards the facility against unauthorized access. $\blacksquare$B. Proof of Policy Conflict Detection HaltingTheorem: The policy conflict checking loop is guaranteed to terminate in finite time.Proof: Let $R$ be the set of defined access rules, and $D$ be the set of distinct facility types. Because $R$ and $D$ represent finite collections bounded by configuration limits, the algorithmic scanning system is structured around an absolute double-nested loop bounded by $|R| \times |D|$. Because no operations within the loop modify the loop boundaries or introduce variable dependencies that could cause infinite cycles, the program execution path is bounded by a fixed number of operations. Consequently, the routine is guaranteed to finish and halt. $\blacksquare$🚀 Getting StartedPrerequisitesA standard modern C++ compiler supporting C++17 or newer (e.g., g++, clang++, or MSVC).CompilationOpen your terminal inside the project repository directory and execute the following command:Bashg++ -std=c++17 main.cpp -o SmartCampus
-ExecutionEnsure that your configuration source text files (users.txt, doors.txt, rules.txt, map.txt) are placed in the same directory as the executable, then run:Bash./SmartCampus
+# 🏛️ Smart Campus Access & Analytics System
+
+> A C++ simulation of a university access control system integrating Discrete Structures concepts — logic, graph theory, set relations, and mathematical proofs — into a working security and analytics platform.
+
+**Course:** Discrete Structures (CS2005) — Capstone Project, Fall 2025  
+**Instructor:** Ms. Sumaira Mustafa  
+**Team:** Nehal Aftab (24F-0518) · Minahil Younis (24F-0522)
+
+---
+
+## 📌 Overview
+
+Universities need secure, auditable access to classrooms, labs, exam halls, and data centers. This system simulates that environment entirely in C++, using **text file-based persistence** and **predicate logic** to authenticate users, enforce role-based policies, detect suspicious movement, and generate graph-based analytics across a modeled campus map.
+
+Every access attempt is validated, logged, and evaluated for anomalies in real time.
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| **Role-Based Access Control** | Students, teachers, and staff have distinct door-type permissions enforced via predicate logic |
+| **Policy Engine** | Time-aware rule evaluation; decisions logged as `GRANTED`, `DENIED`, or `ANOMALY` |
+| **Campus Graph** | Weighted graph of door locations and corridors; supports shortest path, MST, Euler & Hamiltonian paths |
+| **Anomaly Detection** | Flags impossible movement, too-fast travel, repeated unauthorized attempts |
+| **Analytical Reports** | Access statistics, graph metrics, rule conflict detection |
+| **File-Based Persistence** | All data stored and read through C++ `fstream` — no external database required |
+
+---
+
+## 🗂️ Project Structure
+
+```
+smart-campus-access/
+│
+├── src/
+│   ├── main.cpp                  # Entry point
+│   ├── UserManager.cpp/.h        # User loading and lookup
+│   ├── DoorManager.cpp/.h        # Door registry
+│   ├── RuleEngine.cpp/.h         # Policy evaluation (predicate logic)
+│   ├── AccessLogger.cpp/.h       # Log writer and reader
+│   ├── CampusGraph.cpp/.h        # Graph construction and algorithms
+│   ├── AnomalyDetector.cpp/.h    # Movement anomaly checks
+│   └── ReportGenerator.cpp/.h    # Analytics and summaries
+│
+├── data/
+│   ├── users.txt                 # User records (ID, name, role)
+│   ├── doors.txt                 # Door records (ID, type)
+│   ├── rules.txt                 # Role → door-type permission mappings
+│   ├── map.txt                   # Campus graph edges (DoorA, DoorB, Weight)
+│   └── log.txt                   # Access history (auto-generated)
+│
+└── README.md
+```
+
+---
+
+## 📁 Data File Formats
+
+**`users.txt`**
+```
+USER_ID  NAME           ROLE
+S001     Ali Hassan      student
+T001     Dr. Sara Khan   teacher
+ST001    Zara Malik      staff
+```
+
+**`doors.txt`**
+```
+DOOR_ID  TYPE
+D101     classroom
+D202     lab
+D303     exam-hall
+D404     datacenter
+```
+
+**`rules.txt`**
+```
+ROLE      ALLOWED_DOOR_TYPES
+student   classroom
+teacher   classroom lab exam-hall
+staff     classroom lab exam-hall datacenter
+```
+
+**`map.txt`**
+```
+DOOR_A  DOOR_B  WEIGHT
+D101    D202    5
+D202    D303    3
+D303    D404    8
+D101    D303    10
+```
+
+**`log.txt`** *(auto-generated)*
+```
+TIME   USER_ID  DOOR_ID  STATUS   REASON
+08:00  S001     D101     GRANTED  Role match
+08:05  S001     D404     DENIED   Unauthorized door type
+08:30  T001     D202     ANOMALY  Travel time impossible
+```
+
+---
+
+## ⚙️ System Architecture
+
+```
+┌────────────────────────────────────────────────────────┐
+│                     Access Request                     │
+└───────────────────────┬────────────────────────────────┘
+                        │
+            ┌───────────▼────────────┐
+            │   Policy Rule Engine   │  ← roles, door types, time
+            └───────────┬────────────┘
+                        │
+          ┌─────────────┴──────────────┐
+          │                            │
+    GRANTED / DENIED             ANOMALY CHECK
+          │                            │
+          └─────────────┬──────────────┘
+                        │
+               ┌────────▼─────────┐
+               │   Access Logger  │  → log.txt
+               └────────┬─────────┘
+                        │
+               ┌────────▼─────────┐
+               │  Campus Graph    │  → shortest path, MST, Euler, Hamiltonian
+               └──────────────────┘
+```
+
+---
+
+## 🔐 Access Control Policy
+
+Role permissions are enforced using **predicate logic**:
+
+| Role | Classroom | Lab | Exam Hall | Data Center |
+|------|:---------:|:---:|:---------:|:-----------:|
+| Student | ✅ | ❌ | ❌ | ❌ |
+| Teacher | ✅ | ✅ | ✅ | ❌ |
+| Staff | ✅ | ✅ | ✅ | ✅ |
+
+Additional time-based predicates apply:
+- Students cannot access labs between `00:00–06:00`
+- Data center access is restricted to staff at all times
+
+---
+
+## 📐 Graph Algorithms
+
+The campus is modeled as a **weighted undirected graph** where nodes are door locations and edges are corridors with travel-time weights.
+
+### Algorithms Implemented
+
+**1. Shortest Path (Dijkstra-style)**
+- Used to find the fastest route between any two doors
+- Powers anomaly detection — if a user arrives faster than the shortest path allows, access is flagged
+
+**2. Minimum Spanning Tree (Prim's Algorithm)**
+- Identifies the minimum-cost set of corridors to connect all doors
+- Used for network cable layout planning
+
+**3. Euler Path Detection**
+- Checks if the graph has 0 or 2 vertices of odd degree
+- Used for guard patrol routes — visit every corridor exactly once
+
+**4. Hamiltonian Path (Backtracking)**
+- Finds a path that visits every door exactly once
+- Used for lab attendants or system-wide inspection rounds
+
+---
+
+## 🚨 Anomaly Detection
+
+| Anomaly Type | Trigger |
+|---|---|
+| **Disconnected Movement** | User accesses door with no reachable path from previous location |
+| **Impossible Speed** | Arrival time is earlier than shortest-path travel time allows |
+| **Unauthorized Access Attempt** | Role does not match door type |
+| **Repeated Failures** | Multiple denied attempts within a short window |
+
+All anomalies are logged with status `ANOMALY` and a descriptive reason.
+
+---
+
+## 📊 Analytical Reports
+
+The system generates three categories of reports:
+
+**Access Analysis**
+- Total granted / denied / anomaly counts
+- Per-user access frequency and patterns
+
+**Graph Analytics**
+- Shortest paths between any two doors
+- MST output and total weight
+- Node degree table
+- Euler / Hamiltonian path existence
+
+**Rule Analysis**
+- Duplicate policy detection
+- Conflicting rule identification
+- Policy enforcement correctness verification
+
+---
+
+## 🧮 Discrete Structures Concepts Applied
+
+| DS Topic | Application |
+|---|---|
+| **Logic & Proofs** | Access rules as logical predicates; proofs of policy correctness and termination |
+| **Sets & Relations** | Role → door-type mappings; user–door–movement relationships |
+| **Functions** | Role-to-permission function; door-ID-to-type lookup |
+| **Mathematical Induction** | Proof of correctness for recursive graph search (Hamiltonian backtracking) |
+| **Counting** | Anomaly tallying, degree counting, combinatorial graph properties |
+| **Graphs & Trees** | Campus as a weighted graph; MST, shortest path, Euler/Hamiltonian algorithms |
+
+---
+
+## 🔬 Mathematical Proofs
+
+### A. Policy Correctness
+**Statement:** If a door is secured and allowed roles are defined, only those roles can access it.
+
+**Proof:** The rule engine grants access if and only if the user's role belongs to the permitted role set for that door type. Since all access decisions are made exclusively through this check, no unauthorized role can pass. ∎
+
+### B. Conflict Detection Halting
+**Statement:** The conflict detection algorithm always terminates.
+
+**Proof:** The rules list and door-type set are finite and bounded by constants. The detection loops iterate over these bounded sets. Therefore, the algorithm completes in finite time and always halts. ∎
+
+---
+
+## 🛠️ Build & Run
+
+### Prerequisites
+- C++ compiler with C++17 support (`g++` recommended)
+- Standard library only — no external dependencies
+
+### Compile
+
+```bash
+g++ -std=c++17 -o campus_access src/*.cpp
+```
+
+### Run
+
+```bash
+./campus_access
+```
+
+Ensure all `.txt` files are present in the `data/` directory before running.
+
+---
+
+## 📝 Notes
+
+- All data files must be present at startup; the system reads them on initialization
+- `log.txt` is created/appended automatically — do not delete between sessions if you want persistent history
+- Edge weights in `map.txt` represent travel time in minutes
+
+---
+
+## 📄 License
+
+Academic project submitted for CS2005 — Discrete Structures, FAST-NUCES, Fall 2025.  
+Not licensed for redistribution or commercial use.
